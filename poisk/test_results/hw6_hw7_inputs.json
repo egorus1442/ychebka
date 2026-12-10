@@ -1,0 +1,17 @@
+{
+  "documents": 5945,
+  "text_bytes": 26367440,
+  "queries": 30,
+  "text_sha256": "b8ec15a9a854f8a01c0fa951c8715050b16eef49646da3adb953284fa9199e20",
+  "qrels_sha256": "27b9e3e4b10b41e890a91d734a51ff3a0fadbd7019510acc3789609afa38ff7f",
+  "corpus_parts": [
+    16,
+    4,
+    1
+  ],
+  "timing": "best of 3",
+  "hw6_tests": 28,
+  "hw7_tests": 18,
+  "data": "real documents; no replicated corpus or generated postings",
+  "vbyte_unit_cases": "fixed integer boundaries retained"
+}

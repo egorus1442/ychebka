@@ -1,0 +1,96 @@
+% Стиль из шаблона MAI-IR (toshunster/MAI-IR/report_pattern), дополнен
+% поддержкой XeTeX (tectonic) и пакетами для таблиц и графиков.
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf, ItalicFont=cmunti.otf, BoldItalicFont=cmunbi.otf]
+  \setsansfont{cmunss.otf}[BoldFont=cmunsx.otf, ItalicFont=cmunsi.otf, BoldItalicFont=cmunso.otf]
+  \setmonofont{cmuntt.otf}[BoldFont=cmuntb.otf, ItalicFont=cmunit.otf, BoldItalicFont=cmuntx.otf]
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T2A]{fontenc}
+\fi
+\usepackage[english,russian]{babel}
+
+\frenchspacing
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\usepackage{makecell}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue}
+
+\newcommand{\MYhref}[3][blue]{\href{#2}{\color{#1}{#3}}}%
+
+\usepackage{alltt}
+\usepackage{csquotes}
+\DeclareQuoteStyle{russian}
+	{\guillemotleft}{\guillemotright}[0.025em]
+	{\quotedblbase}{\textquotedblleft}
+\ExecuteQuoteOptions{style=russian}
+
+\usepackage{graphicx}
+
+\usepackage{listings}
+\lstset{tabsize=2,
+	breaklines,
+	columns=fullflexible,
+	flexiblecolumns,
+	numbers=left,
+	numberstyle={\footnotesize},
+	extendedchars,
+	inputencoding=utf8}
+
+\oddsidemargin=-0.4mm
+\textwidth=160mm
+\topmargin=-10mm
+\textheight=240mm
+
+\parindent=0pt
+\parskip=3pt
+
+\definecolor{lightgray}{gray}{0.9}
+
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+
+\lstdefinestyle{customc}{
+  belowcaptionskip=1\baselineskip,
+  breaklines=true,
+  frame=L,
+  xleftmargin=\parindent,
+  language=C++,
+  showstringspaces=false,
+  basicstyle=\footnotesize\ttfamily,
+  keywordstyle=\bfseries\color{green!40!black},
+  commentstyle=\itshape\color{gray},
+  identifierstyle=\color{black},
+  stringstyle=\color{blue},
+}
+
+\lstset{escapechar=@,style=customc}
+
+% Имя файла/функции в тексте.
+\newcommand{\code}[1]{\texttt{\hyphenchar\font=-1 #1}}
+\sloppy
+\emergencystretch=3em
+\def\UrlBreaks{\do\/\do-\do\_\do.}
+
+% Заголовок лабораторной работы: номер и тема. Номер раздела = номер работы.
+\newcommand{\CWHeader}[2]{%
+  \setcounter{section}{#1}\setcounter{subsection}{0}%
+  \section*{Лабораторная работа \textnumero\,#1 \enquote{#2}}%
+  \addcontentsline{toc}{section}{\protect\numberline{#1}#2}}
+
+\newcommand{\CWProblem}[1]{\par\textbf{Задача: }#1}

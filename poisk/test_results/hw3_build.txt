@@ -1,0 +1,4 @@
+rm -f search experiments tests
+c++ -std=c++17 -O2 -Wall -Wextra -o search search.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -o experiments experiments.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -o tests tests.cpp

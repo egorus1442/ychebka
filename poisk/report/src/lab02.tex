@@ -1,0 +1,88 @@
+\CWHeader{2}{Поисковый робот}
+
+\subsection{Задание}
+Написать компонент обкачки документов. Единственный аргумент --- путь к
+YAML-конфигу с секциями \code{db} и \code{logic}. В БД сохраняются
+нормализованный URL, сырой HTML, источник и Unix timestamp. После остановки
+робот продолжает с незавершённого документа; скачанные документы периодически
+перепроверяются и обновляются только при изменении.
+
+\subsection{Метод решения}
+\code{hw2/robot.py} (Python 3, \code{requests}, \code{BeautifulSoup}, SQLite).
+\begin{itemize}
+  \item \textbf{Конфиг} \code{hw2/config.yaml}: \code{db.path}, \code{logic}
+  (задержка, таймаут, число повторов, \code{recrawl\_after\_seconds},
+  \code{run\_forever}, \code{poll\_seconds}, User-Agent), список источников.
+  \item \textbf{Поиск ссылок}: для Википедии --- обход категорий через API
+  (\code{wikipedia\_urls}), для wildfauna --- страница раздела (\code{wildfauna\_urls}).
+  \item \textbf{Таблицы}: \code{documents} (url, html, source, crawled\_at,
+  checked\_at, SHA-256, ETag, Last-Modified) и \code{frontier} (url, источник,
+  статус \code{pending/processing/done/failed}, текст ошибки).
+  \item \textbf{Возобновление}: статус \code{processing} записывается до
+  сетевого запроса. При \code{Ctrl+C} URL возвращается в \code{pending}, а при
+  запуске все \code{processing} и \code{failed} снова становятся \code{pending},
+  поэтому незавершённый документ обрабатывается первым.
+  \item \textbf{Перепроверка}: через \code{recrawl\_after\_seconds} --- условный
+  запрос (\code{If-None-Match}, \code{If-Modified-Since}); при ответе 304
+  обновляется только \code{checked\_at}, при ответе 200 сравнивается SHA-256, и
+  HTML с \code{crawled\_at} перезаписываются только при изменении.
+  \item \code{normalize\_url}: нижний регистр схемы и хоста, удаление
+  стандартных портов и фрагмента \code{\#}, кодирование пути, сортировка
+  GET-параметров.
+  \item \code{HttpClient}: задержка между запросами, тайм-аут, повторы с
+  растущей паузой.
+\end{itemize}
+
+\subsection{Журнал выполнения}
+\begin{itemize}
+  \item Сайт wildfauna.ru обрывал TLS на системном Python macOS. Источник
+  оставлен в конфиге, но выключен (\code{enabled: false}); корпус wildfauna для
+  остальных работ взят из ЛР1.
+  \item Тесты не должны ходить в интернет: HTTP-клиент подменяется фиктивным
+  (\code{FakeClient} в \code{test\_robot.py}), БД создаётся во временном каталоге.
+  \item Если программу убить без \code{Ctrl+C}, обработчик не срабатывает.
+  Решение --- хранить статус \code{processing} в БД и при каждом запуске
+  возвращать такие URL в очередь (\code{open\_database}).
+  \item Ошибка одного источника не должна останавливать остальные: исключение
+  при поиске ссылок перехватывается, а ошибка загрузки документа сохраняется в
+  \code{frontier.last\_error}.
+  \item При расширении корпуса до 5,9 тыс. статей (ЛР1) Википедия отвечала 429 на
+  запросы с обезличенным \code{User-Agent}. В конфиге и в значении по умолчанию
+  указаны проект и контакт, как требуют правила Wikimedia API.
+  \item Робот однопоточный, с паузой 1 с и хранит сырой HTML: 5,9 тыс. статей
+  он качал бы ${\approx}1{,}7$ ч и занял бы 817 MB. Поэтому полный корпус собран
+  отдельным скриптом ЛР1 (4 потока, без хранения HTML), а робот показан на 25 документах.
+\end{itemize}
+
+\subsection{План тестирования}
+\begin{center}
+\begin{tabular}{p{6cm}p{8cm}}
+\toprule
+Тест (\code{hw2/test\_robot.py}) & Что проверяет \\
+\midrule
+\code{test\_url\_normalization} & разные записи одного URL приводятся к одной \\
+\makecell[l]{\code{test\_unchanged\_html\_}\\\code{is\_not\_rewritten}} & при неизменном содержимом HTML и \code{crawled\_at} не перезаписываются \\
+\makecell[l]{\code{test\_interrupted\_url\_}\\\code{returns\_to\_queue}} & при прерывании загрузки URL остаётся в очереди \\
+\bottomrule
+\end{tabular}
+\end{center}
+Запуск: \code{.venv/bin/python -m unittest -v} (шаг \code{hw2\_unittest} в \code{run\_all.sh}).
+
+\subsection{Результаты}
+Все 3 теста проходят. После прохода по Википедии в \code{hw2/data/crawler.db}
+сохранено 25 документов (средний размер HTML --- 127,6 KB), все 25 записей
+\code{frontier} в статусе \code{done}.
+
+\subsection{Выводы}
+Робот выполняет требования: возобновление, перепроверка с условными запросами,
+обновление только при изменении. Недостатки:
+\begin{itemize}
+  \item не читается \code{robots.txt} --- вежливость обеспечивается только
+  задержкой; решение --- \code{urllib.robotparser};
+  \item однопоточная загрузка --- для тысяч документов медленно, полный корпус
+  пришлось качать отдельным скриптом; решение --- пул потоков с ограничением
+  запросов на хост и опция не хранить сырой HTML;
+  \item всего 3 теста; не покрыты повторы при ошибках сети и разбор категорий.
+\end{itemize}
+
+\pagebreak

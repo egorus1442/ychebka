@@ -1,0 +1,50 @@
+\section*{Приложение А. Сборка, запуск и тестовый план}
+\addcontentsline{toc}{section}{Приложение А. Сборка, запуск и тестовый план}
+
+\subsection*{Требования}
+\begin{itemize}
+  \item macOS или Linux; компилятор C++17 (\code{clang++} или \code{g++}), \code{make};
+  \item Python 3.9+ (для ЛР1--ЛР2), пакеты из \code{hw2/requirements.txt}
+  (\code{beautifulsoup4}, \code{lxml}, \code{PyYAML}, \code{requests}, \code{urllib3<2});
+  \item интернет нужен только роботу ЛР2 и для первой установки Python-пакетов;
+  \item корпус: \code{hw1/data/text/<источник>/<id>.txt} (передаётся отдельно);
+  \item для сборки отчёта --- \code{tectonic} или XeLaTeX/pdfLaTeX.
+\end{itemize}
+
+\subsection*{Повторение тестового плана с нуля}
+\begin{verbatim}
+./run_all.sh            # из корня проекта
+\end{verbatim}
+Скрипт создаёт Python-окружение (если его нет), для каждой лабораторной
+выполняет \code{make clean all}, строит индексы, запускает тесты и эксперименты.
+Результаты: \code{test\_results/<шаг>.txt} --- вывод шага; каждый тест в нём ---
+отдельная таблица \enquote{Тест N}, каждый тест-кейс --- строка с итогом
+(пройден/не пройден), в конце \enquote{Пройдено: X из Y};
+\code{test\_results/summary.txt} --- OK/FAIL по шагам.
+Код возврата 1, если хотя бы один шаг не прошёл.
+
+\subsection*{Запуск отдельных программ}
+\begin{center}
+\small
+\begin{tabular}{llp{6.2cm}}
+\toprule
+Каталог & Команда & Назначение \\
+\midrule
+\code{hw2} & \code{python robot.py config.yaml} & обкачка документов в SQLite \\
+\code{hw3} & \code{./search "запрос" [stem]} & поиск TF-IDF (\code{exact}, \code{stem}, \code{bonus}) \\
+\code{hw3} & \code{./experiments} & статистика токенов, скорость, Ципф, качество \\
+\code{hw4} & \code{./indexer; ./search "a \&\& !b"} & булев индекс и булев поиск \\
+\code{hw5} & \code{./search "a b"; ./benchmark} & поиск с прыжками (шаг в \code{config.yaml}) \\
+\code{hw6} & \code{./indexer; ./evaluate} & сжатый индекс, метрики до/после сжатия \\
+\code{hw7} & \code{./search; ./evaluate} & ранжированный поиск, P/DCG/NDCG/ERR \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Состав архива}
+\begin{itemize}
+  \item \code{hw1}--\code{hw7} --- исходные тексты и \code{Makefile} каждой работы;
+  \item \code{run\_all.sh}, \code{README.md} --- сборка, запуск, тестовый план;
+  \item \code{test\_results/} --- результат прогона тестового плана;
+  \item \code{report/} --- исходник отчёта (\code{report.tex}, \code{src/}) и PDF.
+\end{itemize}

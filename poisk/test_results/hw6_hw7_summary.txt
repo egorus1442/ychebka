@@ -1,0 +1,8 @@
+Повторный прогон только hw6 и hw7.
+hw6 build/indexer/tests/evaluate/benchmark: OK
+hw6 tests: 28/28
+hw6 metrics unchanged: YES (all 6 metrics)
+hw7 build/tests/evaluate: OK
+hw7 tests: 18/18
+Документов: 5945, запросов qrels: 30.
+Другие лабораторные не перезапускались.

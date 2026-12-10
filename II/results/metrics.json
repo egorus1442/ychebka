@@ -1,0 +1,362 @@
+[
+  {
+    "lab": 1,
+    "algorithm": "KNN",
+    "task": "clf",
+    "stage": "sklearn_baseline",
+    "accuracy": 0.8767123287671232,
+    "f1_macro": 0.8452733560835055,
+    "roc_auc_ovr": 0.9618693053719456
+  },
+  {
+    "lab": 1,
+    "algorithm": "KNN",
+    "task": "reg",
+    "stage": "sklearn_baseline",
+    "mae": 1.9187755102040815,
+    "rmse": 3.1733983586775145,
+    "r2": 0.8425203268447478
+  },
+  {
+    "lab": 1,
+    "algorithm": "KNN",
+    "task": "clf",
+    "stage": "sklearn_improved",
+    "accuracy": 0.9439212328767124,
+    "f1_macro": 0.9380359983266214,
+    "roc_auc_ovr": 0.9925091362653035
+  },
+  {
+    "lab": 1,
+    "algorithm": "KNN",
+    "task": "reg",
+    "stage": "sklearn_improved",
+    "mae": 1.281232631620926,
+    "rmse": 2.473518442972975,
+    "r2": 0.9043234239471809
+  },
+  {
+    "lab": 1,
+    "algorithm": "KNN",
+    "task": "clf",
+    "stage": "my_baseline",
+    "accuracy": 0.8767123287671232,
+    "f1_macro": 0.8452733560835055,
+    "roc_auc_ovr": 0.9618626547547334
+  },
+  {
+    "lab": 1,
+    "algorithm": "KNN",
+    "task": "reg",
+    "stage": "my_baseline",
+    "mae": 1.9187755102040815,
+    "rmse": 3.1733983586775145,
+    "r2": 0.8425203268447478
+  },
+  {
+    "lab": 1,
+    "algorithm": "KNN",
+    "task": "clf",
+    "stage": "my_improved",
+    "accuracy": 0.9439212328767124,
+    "f1_macro": 0.9380359983266214,
+    "roc_auc_ovr": 0.9925091362653035
+  },
+  {
+    "lab": 1,
+    "algorithm": "KNN",
+    "task": "reg",
+    "stage": "my_improved",
+    "mae": 1.281232631620926,
+    "rmse": 2.473518442972975,
+    "r2": 0.9043234239471809
+  },
+  {
+    "lab": 2,
+    "algorithm": "Linear",
+    "task": "clf",
+    "stage": "sklearn_baseline",
+    "accuracy": 0.6100171232876712,
+    "f1_macro": 0.5640167819980442,
+    "roc_auc_ovr": 0.8045759238554079
+  },
+  {
+    "lab": 2,
+    "algorithm": "Linear",
+    "task": "reg",
+    "stage": "sklearn_baseline",
+    "mae": 2.498883033829165,
+    "rmse": 3.3113678684418137,
+    "r2": 0.82852919771363
+  },
+  {
+    "lab": 2,
+    "algorithm": "Linear",
+    "task": "clf",
+    "stage": "sklearn_improved",
+    "accuracy": 0.8540239726027398,
+    "f1_macro": 0.8164754904069782,
+    "roc_auc_ovr": 0.9584834323034545
+  },
+  {
+    "lab": 2,
+    "algorithm": "Linear",
+    "task": "reg",
+    "stage": "sklearn_improved",
+    "mae": 0.8875871185853047,
+    "rmse": 1.203914244241021,
+    "r2": 0.977334441498619
+  },
+  {
+    "lab": 2,
+    "algorithm": "Linear",
+    "task": "clf",
+    "stage": "my_baseline",
+    "accuracy": 0.5158390410958904,
+    "f1_macro": 0.22686623364398004,
+    "roc_auc_ovr": 0.41516429109866887
+  },
+  {
+    "lab": 2,
+    "algorithm": "Linear",
+    "task": "reg",
+    "stage": "my_baseline",
+    "mae": 2.498883033829167,
+    "rmse": 3.311367868441814,
+    "r2": 0.82852919771363
+  },
+  {
+    "lab": 2,
+    "algorithm": "Linear",
+    "task": "clf",
+    "stage": "my_improved",
+    "accuracy": 0.8538812785388128,
+    "f1_macro": 0.8164147460964061,
+    "roc_auc_ovr": 0.957802359794767
+  },
+  {
+    "lab": 2,
+    "algorithm": "Linear",
+    "task": "reg",
+    "stage": "my_improved",
+    "mae": 0.8873002865625239,
+    "rmse": 1.2032601575138402,
+    "r2": 0.9773590632086343
+  },
+  {
+    "lab": 3,
+    "algorithm": "DecisionTree",
+    "task": "clf",
+    "stage": "sklearn_baseline",
+    "accuracy": 0.8832762557077626,
+    "f1_macro": 0.8503623464755794,
+    "roc_auc_ovr": 0.8980236844670366
+  },
+  {
+    "lab": 3,
+    "algorithm": "DecisionTree",
+    "task": "reg",
+    "stage": "sklearn_baseline",
+    "mae": 1.3142857142857145,
+    "rmse": 2.321593400741686,
+    "r2": 0.9157155144441447
+  },
+  {
+    "lab": 3,
+    "algorithm": "DecisionTree",
+    "task": "clf",
+    "stage": "sklearn_improved",
+    "accuracy": 0.9828767123287672,
+    "f1_macro": 0.9828557332150667,
+    "roc_auc_ovr": 0.9898884403992027
+  },
+  {
+    "lab": 3,
+    "algorithm": "DecisionTree",
+    "task": "reg",
+    "stage": "sklearn_improved",
+    "mae": 1.0354924191898982,
+    "rmse": 1.9310563890845782,
+    "r2": 0.9416870206779863
+  },
+  {
+    "lab": 3,
+    "algorithm": "DecisionTree",
+    "task": "clf",
+    "stage": "my_baseline",
+    "accuracy": 0.8858447488584474,
+    "f1_macro": 0.8543296993585666,
+    "roc_auc_ovr": 0.9007343362910909
+  },
+  {
+    "lab": 3,
+    "algorithm": "DecisionTree",
+    "task": "reg",
+    "stage": "my_baseline",
+    "mae": 1.3408163265306123,
+    "rmse": 2.379975990275052,
+    "r2": 0.9114231012267033
+  },
+  {
+    "lab": 3,
+    "algorithm": "DecisionTree",
+    "task": "clf",
+    "stage": "my_improved",
+    "accuracy": 0.9837328767123288,
+    "f1_macro": 0.983601565116815,
+    "roc_auc_ovr": 0.9902606843999625
+  },
+  {
+    "lab": 3,
+    "algorithm": "DecisionTree",
+    "task": "reg",
+    "stage": "my_improved",
+    "mae": 1.3290298341558846,
+    "rmse": 2.318191095868219,
+    "r2": 0.9159623719608573
+  },
+  {
+    "lab": 4,
+    "algorithm": "RandomForest",
+    "task": "clf",
+    "stage": "sklearn_baseline",
+    "accuracy": 0.9011130136986302,
+    "f1_macro": 0.8733095339078517,
+    "roc_auc_ovr": 0.9795115152990169
+  },
+  {
+    "lab": 4,
+    "algorithm": "RandomForest",
+    "task": "reg",
+    "stage": "sklearn_baseline",
+    "mae": 0.9047959183673469,
+    "rmse": 1.7189061958711058,
+    "r2": 0.9537959895684688
+  },
+  {
+    "lab": 4,
+    "algorithm": "RandomForest",
+    "task": "clf",
+    "stage": "sklearn_improved",
+    "accuracy": 0.9858732876712328,
+    "f1_macro": 0.9861164533981669,
+    "roc_auc_ovr": 0.999612810190802
+  },
+  {
+    "lab": 4,
+    "algorithm": "RandomForest",
+    "task": "reg",
+    "stage": "sklearn_improved",
+    "mae": 0.7961938775510204,
+    "rmse": 1.6877756690933956,
+    "r2": 0.9554544051423901
+  },
+  {
+    "lab": 4,
+    "algorithm": "RandomForest",
+    "task": "clf",
+    "stage": "my_baseline",
+    "accuracy": 0.9003995433789954,
+    "f1_macro": 0.8722939971963609,
+    "roc_auc_ovr": 0.9793594700534197
+  },
+  {
+    "lab": 4,
+    "algorithm": "RandomForest",
+    "task": "reg",
+    "stage": "my_baseline",
+    "mae": 0.9001632653061223,
+    "rmse": 1.6898134542617633,
+    "r2": 0.9553467733596704
+  },
+  {
+    "lab": 4,
+    "algorithm": "RandomForest",
+    "task": "clf",
+    "stage": "my_improved",
+    "accuracy": 0.9864440639269406,
+    "f1_macro": 0.9867264168965639,
+    "roc_auc_ovr": 0.9996086022014827
+  },
+  {
+    "lab": 4,
+    "algorithm": "RandomForest",
+    "task": "reg",
+    "stage": "my_improved",
+    "mae": 0.7560102040816323,
+    "rmse": 1.6052459742217347,
+    "r2": 0.9597043191606086
+  },
+  {
+    "lab": 5,
+    "algorithm": "GradientBoosting",
+    "task": "clf",
+    "stage": "sklearn_baseline",
+    "accuracy": 0.8911244292237442,
+    "f1_macro": 0.862183528332736,
+    "roc_auc_ovr": 0.9764646298063614
+  },
+  {
+    "lab": 5,
+    "algorithm": "GradientBoosting",
+    "task": "reg",
+    "stage": "sklearn_baseline",
+    "mae": 0.7915770437392781,
+    "rmse": 1.7006333040386985,
+    "r2": 0.9547731147987649
+  },
+  {
+    "lab": 5,
+    "algorithm": "GradientBoosting",
+    "task": "clf",
+    "stage": "sklearn_improved",
+    "accuracy": 0.9877283105022832,
+    "f1_macro": 0.9880116710904403,
+    "roc_auc_ovr": 0.9997326838069961
+  },
+  {
+    "lab": 5,
+    "algorithm": "GradientBoosting",
+    "task": "reg",
+    "stage": "sklearn_improved",
+    "mae": 0.7627095845698255,
+    "rmse": 1.6230127552150355,
+    "r2": 0.958807401857925
+  },
+  {
+    "lab": 5,
+    "algorithm": "GradientBoosting",
+    "task": "clf",
+    "stage": "my_baseline",
+    "accuracy": 0.8911244292237442,
+    "f1_macro": 0.862183528332736,
+    "roc_auc_ovr": 0.9764646298063614
+  },
+  {
+    "lab": 5,
+    "algorithm": "GradientBoosting",
+    "task": "reg",
+    "stage": "my_baseline",
+    "mae": 0.7981646669933208,
+    "rmse": 1.7101503639622537,
+    "r2": 0.9542655023108111
+  },
+  {
+    "lab": 5,
+    "algorithm": "GradientBoosting",
+    "task": "clf",
+    "stage": "my_improved",
+    "accuracy": 0.9882990867579908,
+    "f1_macro": 0.9885128756290151,
+    "roc_auc_ovr": 0.9997370640068516
+  },
+  {
+    "lab": 5,
+    "algorithm": "GradientBoosting",
+    "task": "reg",
+    "stage": "my_improved",
+    "mae": 0.7087102673891971,
+    "rmse": 1.6148668073159476,
+    "r2": 0.9592198578694071
+  }
+]

@@ -1,0 +1,63 @@
+# Распределённая БД робота: MongoDB replica set rs0 из трёх узлов.
+# Запуск: docker compose up -d   Остановка: docker compose down
+#
+# Узлы слушают localhost:27017, :27018, :27019 в общем сетевом пространстве
+# контейнера net, поэтому робот на хосте и сами узлы видят одинаковые адреса.
+# У каждого узла свой процесс и свой том с данными; любой узел можно остановить
+# (docker compose stop mongo1), и оставшиеся два выберут новый основной узел.
+
+x-mongo-node: &mongo-node
+  image: mongo:7
+  network_mode: service:net
+  restart: unless-stopped
+  depends_on: [net]
+
+services:
+  net:
+    image: mongo:7
+    entrypoint: ["sleep", "infinity"]
+    ports: ["27017:27017", "27018:27018", "27019:27019"]
+    restart: unless-stopped
+
+  mongo1:
+    <<: *mongo-node
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    volumes: ["mongo1:/data/db"]
+
+  mongo2:
+    <<: *mongo-node
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27018"]
+    volumes: ["mongo2:/data/db"]
+
+  mongo3:
+    <<: *mongo-node
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27019"]
+    volumes: ["mongo3:/data/db"]
+
+  # Один раз создаёт replica set, если он ещё не создан, и завершается.
+  mongo-init:
+    image: mongo:7
+    network_mode: service:net
+    depends_on: [mongo1, mongo2, mongo3]
+    restart: "no"
+    entrypoint:
+      - bash
+      - -c
+      - |
+        for port in 27017 27018 27019; do
+          until mongosh --port $$port --quiet --eval 'db.adminCommand({ping: 1})' >/dev/null 2>&1; do sleep 1; done
+        done
+        mongosh --port 27017 --quiet --eval '
+          try { rs.status(); print("replica set rs0 уже создан"); }
+          catch (e) {
+            rs.initiate({_id: "rs0", members: [
+              {_id: 0, host: "localhost:27017"},
+              {_id: 1, host: "localhost:27018"},
+              {_id: 2, host: "localhost:27019"}]});
+            print("replica set rs0 создан");
+          }'
+
+volumes:
+  mongo1:
+  mongo2:
+  mongo3:

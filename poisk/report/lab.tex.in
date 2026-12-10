@@ -1,0 +1,16 @@
+% Шаблон отчёта по одной работе; make labs подставляет номер вместо @N@.
+\documentclass[unicode, 12pt, a4paper,oneside,fleqn]{article}
+
+\usepackage{styles/log-style}
+\input{src/student}
+\newcommand{\ReportTitle}{Лабораторная работа \textnumero \number@N@\relax\ по курсу \enquote{Информационный поиск}}
+
+\begin{document}
+
+\input{src/titlepage}
+\input{src/lab@N@}
+\input{src/appendix}
+\pagebreak
+\input{src/literature}
+
+\end{document}

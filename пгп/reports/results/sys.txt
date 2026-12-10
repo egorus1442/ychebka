@@ -1,0 +1,10 @@
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) CPU @ 2.00GHz
+               total        used        free      shared  buff/cache   available
+Mem:            12Gi       1.2Gi       8.5Gi       2.3Mi       3.3Gi        11Gi
+overlay         113G   98M  113G   1% /
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

@@ -1,0 +1,67 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\setlist{nosep}
+
+\title{Домашнее задание №2.\\Поисковый робот}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Робот получает \textbf{ровно один аргумент}~--- путь к YAML-конфигу. Он находит статьи
+о рыбах, скачивает их и сохраняет в SQLite. По умолчанию включена Википедия и wildfauna.
+
+\section{Запуск}
+
+\begin{Verbatim}
+.venv/bin/python robot.py config.yaml
+\end{Verbatim}
+
+База создаётся в \code{data/crawler.db}. Посмотреть результат можно так:
+
+\begin{Verbatim}
+sqlite3 data/crawler.db \
+  'SELECT source, COUNT(*) FROM documents GROUP BY source;'
+
+sqlite3 data/crawler.db \
+  'SELECT source, url, crawled_at, length(html) FROM documents LIMIT 5;'
+\end{Verbatim}
+
+\section{Как выполнены требования}
+
+\begin{itemize}
+  \item В \code{config.yaml} есть секции \code{db}, \code{logic} и настройки источников.
+  \item В таблице \code{documents} хранятся нормализованный \code{url}, сырой \code{html}, название
+        \code{source} и Unix timestamp \code{crawled\_at}. Дополнительные поля нужны для проверки
+        изменений.
+  \item Очередь URL хранится в таблице \code{frontier}. Состояние записывается после каждого
+        документа. Если остановить программу через \code{Ctrl+C}, текущий URL останется
+        первым для следующего запуска.
+  \item После \code{recrawl\_after\_seconds} робот проверяет документ повторно. Сначала
+        используются условные HTTP-запросы (\code{ETag}, \code{Last-Modified}), затем сравнивается
+        SHA-256. HTML и \code{crawled\_at} перезаписываются только при изменении содержимого.
+  \item При \code{run\_forever: false} робот делает один проход и завершается; его можно
+        периодически запускать через планировщик. При \code{true} он сам остаётся запущенным
+        и проверяет базу каждые \code{poll\_seconds}.
+\end{itemize}
+
+Таблица \code{frontier} также хранит ошибку загрузки. Неудачные URL автоматически
+возвращаются в очередь при следующем запуске.
+
+Тесты основной логики не требуют доступа к интернету:
+
+\begin{Verbatim}
+.venv/bin/python -m unittest -v
+\end{Verbatim}
+
+\end{document}

@@ -1,0 +1,4 @@
+rm -f indexer search tests
+c++ -std=c++17 -O2 -Wall -Wextra -o indexer indexer.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -o search search.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -o tests tests.cpp

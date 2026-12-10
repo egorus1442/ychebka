@@ -1,0 +1,8 @@
+test_interrupted_url_returns_to_queue (test_robot.RobotTests) ... ok
+test_unchanged_html_is_not_rewritten (test_robot.RobotTests) ... ok
+test_url_normalization (test_robot.RobotTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+OK

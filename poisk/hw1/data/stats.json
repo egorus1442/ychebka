@@ -1,0 +1,73 @@
+{
+  "wikipedia": {
+    "docs": 5920,
+    "raw_bytes_total": 854806337,
+    "raw_bytes_avg": 144393,
+    "text_bytes_total": 25891105,
+    "text_bytes_avg": 4373,
+    "text_chars_avg": 2499,
+    "words_total": 2015674,
+    "words_avg": 340,
+    "words_median": 241.0,
+    "words_min": 10,
+    "words_max": 11353,
+    "sections_avg": 4.1,
+    "text_to_raw_ratio": 0.0303,
+    "cyrillic_share": 0.9162,
+    "habitat": {
+      "freshwater": 1181,
+      "marine": 3891,
+      "unknown": 673,
+      "both": 175
+    },
+    "with_taxonomy": 5147,
+    "with_latin_name": 5147
+  },
+  "wildfauna": {
+    "docs": 25,
+    "raw_bytes_total": 2013483,
+    "raw_bytes_avg": 80539,
+    "text_bytes_total": 476335,
+    "text_bytes_avg": 19053,
+    "text_chars_avg": 10436,
+    "words_total": 36202,
+    "words_avg": 1448,
+    "words_median": 1657,
+    "words_min": 693,
+    "words_max": 2121,
+    "sections_avg": 5.9,
+    "text_to_raw_ratio": 0.2366,
+    "cyrillic_share": 0.996,
+    "habitat": {
+      "marine": 10,
+      "freshwater": 9,
+      "both": 6
+    },
+    "with_taxonomy": 25,
+    "with_latin_name": 0
+  },
+  "total": {
+    "docs": 5945,
+    "raw_bytes_total": 856819820,
+    "raw_bytes_avg": 144124,
+    "text_bytes_total": 26367440,
+    "text_bytes_avg": 4435,
+    "text_chars_avg": 2532,
+    "words_total": 2051876,
+    "words_avg": 345,
+    "words_median": 242,
+    "words_min": 10,
+    "words_max": 11353,
+    "sections_avg": 4.1,
+    "text_to_raw_ratio": 0.0308,
+    "cyrillic_share": 0.9176,
+    "habitat": {
+      "freshwater": 1190,
+      "marine": 3901,
+      "both": 181,
+      "unknown": 673
+    },
+    "with_taxonomy": 5172,
+    "with_latin_name": 5147
+  }
+}

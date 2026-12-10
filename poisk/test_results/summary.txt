@@ -1,0 +1,20 @@
+OK    hw1_stats
+OK    hw1_qrels
+OK    hw2_unittest
+OK    hw3_build
+OK    hw3_tests
+OK    hw3_experiments
+OK    hw4_build
+OK    hw4_indexer
+OK    hw4_tests
+OK    hw5_build
+OK    hw5_benchmark
+OK    hw6_build
+OK    hw6_indexer
+OK    hw6_tests
+OK    hw6_evaluate
+OK    hw6_benchmark
+OK    hw7_build
+OK    hw7_tests
+OK    hw7_evaluate
+Итог: OK 19, FAIL 0

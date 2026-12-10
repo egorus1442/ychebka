@@ -1,0 +1,6 @@
+rm -f indexer search benchmark evaluate tests
+c++ -std=c++17 -O2 -Wall -Wextra -o indexer indexer.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -o search search.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -o benchmark benchmark.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -o evaluate evaluate.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -o tests tests.cpp

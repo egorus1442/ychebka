@@ -1,0 +1,3 @@
+rm -f search benchmark
+c++ -std=c++17 -O2 -Wall -Wextra -o search search.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -o benchmark benchmark.cpp

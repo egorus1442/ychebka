@@ -1,0 +1,32 @@
+Список рыб, занесённых в Красную книгу Таджикистана
+
+В данный список включены 14 видов и подвидов рыб, вошедших в последнее (второе) издание Красной книги Республики Таджикистан (2015).
+
+Отряд Карпообразные (Cypriniformes)
+
+- Аральский усач (Barbus brachycephalus brachycephalus) — VU. Уязвимый
+- Аральская щиповка (Sabanejewia aurata aralensis) — EN. Вымирающий. В книге указан как Cobitis aurata aralensis
+- Восточный лещ (Abramis brama orientalis) — VU. Уязвимый
+- Остролучка (Capoetobrama kuschakewitschi) — EN. Вымирающий
+- Туркестанский усач (Luciobarbus capito conocephalus) — VU. Уязвимый
+- Щуковидный жерех (Aspiolucius esocinus) — CR. Находится в критическом состоянии
+
+Отряд Лососеобразные (Salmoniformes)
+
+- Амударьинская форель (Salmo trutta oxianus) — VU. Уязвимый
+- Аральский лосось (Salmo trutta aralensis) — EN. Вымирающий
+
+Отряд Осетрообразные (Acipenseriformes)
+
+- Амударьинский большой лопатонос (Pseudoscaphirhynchus kaufmanni) — CR. Находится в критическом состоянии
+- Амударьинский малый лопатонос (Pseudoscaphirhynchus hermanni) — EN. Вымирающий
+- Сырдарьинский лопатонос (Pseudoscaphirhynchus fedtschenkoi) — CR. Находится в критическом состоянии
+- Шип (Acipenser nudiventris) — CR. Находится в критическом состоянии
+
+Отряд Сомообразные (Siluriformes)
+
+- Туркестанский сомик (Glyptosternon reticulatum) — VU. Уязвимый
+
+Отряд Щукообразные (Esociformes)
+
+- Обыкновенная щука (Esox lucius) — EN. Вымирающий

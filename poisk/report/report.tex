@@ -1,0 +1,32 @@
+% Отчёт по лабораторным работам курса «Информационный поиск».
+% Структура и стиль — по шаблону https://github.com/toshunster/MAI-IR/tree/main/report_pattern
+% Сборка: make (tectonic) или make pdf-latex (pdflatex).
+
+\documentclass[unicode, 12pt, a4paper,oneside,fleqn]{article}
+
+\usepackage{styles/log-style}
+\input{src/student}
+\newcommand{\ReportTitle}{Лабораторные работы \textnumero 1--11 по курсу \enquote{Информационный поиск}}
+
+\begin{document}
+
+\input{src/titlepage}
+\tableofcontents
+\pagebreak
+
+\input{src/lab01}
+\input{src/lab02}
+\input{src/lab03}
+\input{src/lab04}
+\input{src/lab05}
+\input{src/lab06}
+\input{src/lab07}
+\input{src/lab08}
+\input{src/lab09}
+\input{src/lab10}
+\input{src/lab11}
+\input{src/appendix}
+\pagebreak
+\input{src/literature}
+
+\end{document}

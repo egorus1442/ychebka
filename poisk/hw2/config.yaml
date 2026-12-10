@@ -1,0 +1,28 @@
+db:
+  # Относительный путь считается от каталога этого конфига.
+  path: data/crawler.db
+
+logic:
+  delay_seconds: 1
+  timeout_seconds: 30
+  retry_count: 3
+  recrawl_after_seconds: 86400  # повторная проверка через сутки
+  run_forever: false           # true — постоянно ждать и проверять заново
+  poll_seconds: 60
+  user_agent: FishSearchStudentCrawler/1.0 (MAI educational project; https://github.com/toshunster/MAI-IR)
+
+sources:
+  - name: wikipedia
+    type: wikipedia
+    max_documents: 25
+    categories:
+      - Пресноводные рыбы
+      - Рыбы Атлантического океана
+
+  - name: wildfauna
+    type: wildfauna
+    # На системном Python некоторых версий macOS сайт обрывает TLS-соединение.
+    # Источник можно включить позже, изменив значение на true.
+    enabled: false
+    max_documents: 25
+    category_url: https://wildfauna.ru/ryby
